@@ -1,0 +1,35 @@
+<section class="mt-5">
+  <table class="table table-md mt-2 w-full table-custom">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>icon</th>
+        <th>Bandera</th>
+        <th>Nombre</th>
+        <th>Capital</th>
+        <th>Población</th>
+        <th></th>   <!-- columna para el link -->
+      </tr>
+    </thead>
+    <tbody>
+      @for (country of countries(); track country.cca2; let index = $index) {
+        <tr>
+          <td>{{ index + 1 }}</td>
+          <td class="text-center text-3xl">{{ country.flag }}</td>   <!-- icono de bandera -->
+          <td><img [src]="country.flagSvg" [alt]="country.name" class="w-10 h-6 object-cover rounded-md"></td>
+          <td>{{ country.name }}</td>
+          <td>{{ country.capital }}</td>
+          <td>
+            <span class="badge-population">{{ country.population | number }}</span>
+          </td>
+          <td>
+            <a [routerLink]="['/country/by', country.cca2]"
+               class="link-info">
+              Más información
+            </a>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

@@ -1,1 +1,54 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+/* 2. Gradiente personalizado para el body --------------------------- */
+body {
+  /* Un gradiente radial que va de un azul profundo a un púrpura vibrante */
+  background: radial-gradient(circle at 50% 30%, #1e3a8a, #9333ea);
+
+  /* Opcional: añadir una textura ligera con un patrón SVG en la superposición */
+  background-image:
+    url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="5" fill="%23ffffff15"/></svg>'),
+    radial-gradient(circle at 50% 30%, #1e3a8a, #9333ea);
+  background-blend-mode: overlay;
+
+  /* Asegura que el gradiente ocupe todo el viewport */
+  min-height: 100vh;
+  margin: 0;
+}
+
+
+/* estilos‑tabla.css */
+
+
+/* 2. Estilos personalizados para la tabla (para que se vea “clean” y con hover) */
+.table-custom {
+  @apply bg-white/10 backdrop-blur-md rounded-lg shadow-xl;
+}
+
+.table-custom th,
+.table-custom td {
+  @apply text-gray-200;
+  /* texto claro sobre fondo oscuro */
+}
+
+.table-custom tr:nth-child(even) {
+  @apply bg-blue-800/20;
+  /* fila alterna con tono más oscuro */
+}
+
+.table-custom tr:hover {
+  @apply bg-purple-900/30;
+}
+
+/* 3. Badge de población (DaisyUI) – cambia el color para que combine */
+.badge-population {
+  @apply badge badge-lg badge-primary text-white font-semibold px-4 py-1 rounded-full shadow-md transition-colors duration-200 ease-in-out hover:bg-purple-700;
+}
+
+/* 4. Enlace “Más información” (DaisyUI) – estilo más vibrante */
+.link-info {
+  @apply link link-hover link-primary text-lg font-medium transition-transform transform hover:scale-105;
+}

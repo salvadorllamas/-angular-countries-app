@@ -1,0 +1,16 @@
+<p>country-page works!</p>
+
+<!-- Código del país -->
+<!-- <h1>{{ countryCode() }}</h1> -->
+
+
+<!-- Mostrar datos si existen -->
+<div *ngIf="country() as c">
+  <h2>{{ c.name.common }}</h2>
+  <p><strong>Capital:</strong> {{ c.capital?.[0] }}</p>
+  <p><strong>Región:</strong> {{ c.region }}</p>
+  <p><strong>Población:</strong> {{ c.population  }}</p>
+
+  <!-- Bandera -->
+  <img [src]="c.flags?.svg" [alt]="c.flags?.alt" width="200">
+</div>
